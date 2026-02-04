@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rihaaaneeiii 💌</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(120deg, #ffd6e8, #ffeef6);
+  overflow: hidden;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  color: #ff4081;
+  animation: pop 1s infinite alternate;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #ff5fa2;
+  color: white;
+}
+
+.no {
+  background: #ccc;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.kitten {
+  font-size: 80px;
+  animation: blush 1s infinite;
+}
+
+@keyframes blush {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+}
+
+.heart {
+  font-size: 40px;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100px); opacity: 0; }
+}
+
+.letter {
+  max-width: 600px;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  animation: pop 1s infinite alternate;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <h1>Will you be my Valentine 💌?</h1>
+  <div>
+    <button class="yes" id="yesBtn">YES</button>
+    <button class="no" id="noBtn">NO</button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <h1>Who is the sweetest girl you have? 🥹</h1>
+  <button onclick="wrong()">Fida</button>
+  <button onclick="right()">Alfidha</button>
+  <button onclick="wrong()">Naiha</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <h1>If I die, will you marry another girl? 😏</h1>
+  <button onclick="danger()">Yes</button>
+  <button onclick="cute()">No</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <div class="letter">
+    <h1>My Rihaaaneeiii 💌</h1>
+    <p>
+      From the day you walked into my life, everything changed.  
+      Your smile became my comfort, your voice became my favorite sound,  
+      and your presence became my home.
+      <br><br>
+      I don’t know what the future holds, but I know one thing —  
+      loving you will always be my safest choice.
+      <br><br>
+      If love had a face, it would look like you, Rihaaaneeiii.  
+      And if Allah wills… one day this love will become real.  
+      <br><br>
+      <b>InshaAllah 💞</b>
+    </p>
+    <h3>— Yours forever, Alfidha 💖</h3>
+  </div>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let size = 1;
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*80 + "%";
+  noBtn.style.top = Math.random()*80 + "%";
+  size += 0.2;
+  yesBtn.style.transform = `scale(${size})`;
+});
+
+yesBtn.onclick = () => {
+  document.getElementById("s1").classList.remove("active");
+  document.getElementById("s2").classList.add("active");
+};
+
+function right() {
+  document.getElementById("s2").classList.remove("active");
+  document.getElementById("s3").classList.add("active");
+}
+
+function wrong() {
+  alert("Your head will go by your girl 😂💀");
+}
+
+function danger() {
+  alert("⚠️ You are going to die soon 😂");
+}
+
+function cute() {
+  document.getElementById("s3").classList.remove("active");
+  document.getElementById("s4").classList.add("active");
+}
+</script>
+
+</body>
+</html>
